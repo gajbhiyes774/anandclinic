@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: anandclinic
+    runtime: node
+    buildCommand: npm install && npx next build
+    startCommand: npx next start -p $PORT
+    envVars:
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://anandclinic.onrender.com
+      - key: GOOGLE_SCRIPT_URL
+        value: https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec
+    plan: free
